@@ -229,12 +229,28 @@ toc:
         <p class="text-body-secondary mb-3">
             El selector es un bloque del checkout que debes añadir una vez desde el editor del checkout. Si no lo añades, tus clientes verán la tarifa de PuntoPost pero no podrán elegir el punto de recogida.
         </p>
-        <ol class="text-body-secondary mb-0">
-            <li class="mb-2">Ve a <em>Configuración » Checkout</em> y pulsa <em>Personalizar</em>.</li>
+        <ol class="text-body-secondary mb-3">
+            <li class="mb-2">Ve a <em>Configuración » Pantalla de pago</em> y pulsa <em>Editar</em> en tu configuración activa.</li>
             <li class="mb-2">En la sección de métodos de envío, añade el bloque de app <em>Selector de punto PuntoPost</em>.</li>
+            <li class="mb-2">Selecciona el bloque y, en el apartado <em>Comportamiento del pago</em>, activa <em>Permite que la app bloquee el pago</em>.</li>
             <li class="mb-2">Deja vacío el ajuste <em>App URL</em> del bloque: solo se usa en entornos de desarrollo.</li>
-            <li class="mb-2">Guarda los cambios.</li>
+            <li class="mb-2">Pulsa <em>Guardar</em>.</li>
         </ol>
+        <p class="text-body-secondary mb-0">
+            El permiso del paso 3 hace que el selector no deje avanzar al cliente hasta que elige un punto. Sin él, el cliente puede llegar hasta el pago sin haber elegido punto, y será la <a href="#regla-plus">regla de checkout</a> la que bloquee el pago, con el aviso ya en el último paso.
+        </p>
+    </div>
+
+    <div id="regla-plus" class="mb-4">
+        <h3 class="fw-bold mb-3">Regla de checkout: punto de recogida obligatorio</h3>
+        <p class="text-body-secondary mb-3">
+            Además del selector, la app crea en tu tienda la regla de checkout <em>PuntoPost: punto de recogida obligatorio</em>, que impide completar un pedido con la tarifa de PuntoPost sin punto de recogida. Protege también los pagos exprés (Shop Pay, Apple Pay o Google Pay), en los que el cliente puede pagar sin pasar por el selector.
+        </p>
+        <ul class="text-body-secondary mb-0">
+            <li class="mb-2">La app crea la regla automáticamente cuando abres su página principal o <a href="#diagnostico">Diagnóstico</a>. No tienes que configurarla.</li>
+            <li class="mb-2">Para crearla, la app necesita permiso para gestionar las reglas del checkout. Si ya tenías la app instalada, acepta los nuevos permisos cuando Shopify te los pida al abrirla.</li>
+            <li>Puedes verla en <em>Configuración » Pantalla de pago</em>, en el apartado <em>Reglas de pago</em>. No la desactives: si lo haces, la app no la vuelve a activar.</li>
+        </ul>
     </div>
 
     <div class="mb-4">
@@ -287,6 +303,13 @@ toc:
             <li>Comprueba que el ajuste <em>App URL</em> del bloque del selector en el editor del checkout está vacío.</li>
         </ul>
         <p class="text-body-secondary mb-3">
+            <strong>El cliente puede continuar sin elegir punto de recogida</strong>
+        </p>
+        <ul class="text-body-secondary mb-4">
+            <li>Activa <em>Permite que la app bloquee el pago</em> en el bloque del selector (ver <a href="#selector-plus">Activar el selector de puntos</a>).</li>
+            <li>Abre <a href="#diagnostico">Diagnóstico</a> y comprueba que indica <em>Regla de checkout activa</em>. Si indica que la regla no está creada, acepta los nuevos permisos de la app. Si indica que está desactivada, actívala en <em>Configuración » Pantalla de pago » Reglas de pago</em>.</li>
+        </ul>
+        <p class="text-body-secondary mb-3">
             <strong>Aparece una tarifa por cada punto en lugar del selector</strong>
         </p>
         <ul class="text-body-secondary mb-0">
@@ -305,6 +328,7 @@ toc:
         <li>El tipo de comercio, si tienes devoluciones activadas y si está activado el modo solo checkout.</li>
         <li>Si las credenciales de PuntoPost están completas.</li>
         <li>Si el servicio de tarifas de PuntoPost está registrado en Shopify y si PuntoPost está añadido a una zona de envío activa.</li>
+        <li>En tiendas Plus, si está activa la <a href="#regla-plus">regla de checkout</a> que impide pagar con PuntoPost sin elegir punto de recogida.</li>
     </ul>
     <p class="text-body-secondary mb-0">
         También puedes simular una consulta de tarifas introduciendo un código postal de prueba (por ejemplo, <em>06600</em>) para ver cuántos puntos de recogida y tarifas se ofrecerían.
