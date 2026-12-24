@@ -1,22 +1,32 @@
-.brand-logos-track {
+/* Mobile: the max-width keeps the five logos in two rows (3 + 2). */
+.brand-logos {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    width: max-content;
-    animation: scroll-logos 35s linear infinite;
+    justify-content: center;
+    gap: 1.5rem 1.25rem;
+    max-width: 20rem;
+    margin: 0 auto;
 }
 
 .brand-logo {
-    flex-shrink: 0;
-    margin-right: 3rem;
+    width: auto;
+    height: clamp(18px, 6vw, 22px);
 }
 
-@keyframes scroll-logos {
-    to {
-        transform: translateX(-25%);
+@media (min-width: 768px) {
+    .brand-logos {
+        flex-wrap: nowrap;
+        gap: 2rem;
+        max-width: none;
     }
 }
 
 @media (min-width: 992px) {
+    .brand-logos {
+        gap: 1.5rem;
+    }
+
     .brand-logo {
         height: 32px;
     }
@@ -38,5 +48,11 @@
 
     .ecom-logo-api {
         height: 64px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .brand-logos {
+        gap: 4rem;
     }
 }
